@@ -7,8 +7,7 @@ import {
   Bot,
   FileText,
   Eraser,
-  Settings,
-  Key,
+  Search,
   Plus
 } from 'lucide-react';
 import {
@@ -56,14 +55,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
             <Bot className="mr-2 h-4 w-4" />
             <span>AI Assistant</span>
           </CommandItem>
-          <CommandItem onSelect={() => runCommand(() => navigate('/reports'))}>
-            <FileText className="mr-2 h-4 w-4" />
-            <span>Intelligence Reports</span>
-          </CommandItem>
-          <CommandItem onSelect={() => runCommand(() => navigate('/management'))}>
-            <Settings className="mr-2 h-4 w-4" />
-            <span>Management Center</span>
-          </CommandItem>
         </CommandGroup>
         <CommandSeparator />
         <CommandGroup heading="Actions">
@@ -71,11 +62,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
             <Plus className="mr-2 h-4 w-4" />
             <span>Upload New Dataset</span>
           </CommandItem>
-          <CommandItem onSelect={() => runCommand(() => navigate('/management'))}>
-            <Key className="mr-2 h-4 w-4" />
-            <span>Generate API Key</span>
-          </CommandItem>
-          <CommandItem
+          <CommandItem 
             onSelect={() => runCommand(() => {
               chatService.clearMessages();
               window.location.reload();
