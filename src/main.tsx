@@ -12,17 +12,33 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { RouteErrorBoundary } from '@/components/RouteErrorBoundary';
 import '@/index.css'
 import { HomePage } from '@/pages/HomePage'
-
+import { DataExplorerPage } from '@/pages/DataExplorerPage'
+import { IngestionPage } from '@/pages/IngestionPage'
+import { AIAssistantPage } from '@/pages/AIAssistantPage'
+import { AppLayout } from '@/components/layout/AppLayout'
 const queryClient = new QueryClient();
-
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <HomePage />,
+    element: <AppLayout container><HomePage /></AppLayout>,
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/explorer",
+    element: <AppLayout container><DataExplorerPage /></AppLayout>,
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/ingestion",
+    element: <AppLayout container><IngestionPage /></AppLayout>,
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/ai",
+    element: <AppLayout container><AIAssistantPage /></AppLayout>,
     errorElement: <RouteErrorBoundary />,
   },
 ]);
-
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
@@ -32,4 +48,3 @@ createRoot(document.getElementById('root')!).render(
     </QueryClientProvider>
   </StrictMode>,
 )
-   
