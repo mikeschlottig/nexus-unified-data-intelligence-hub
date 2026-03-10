@@ -15,6 +15,8 @@ import { HomePage } from '@/pages/HomePage'
 import { DataExplorerPage } from '@/pages/DataExplorerPage'
 import { IngestionPage } from '@/pages/IngestionPage'
 import { AIAssistantPage } from '@/pages/AIAssistantPage'
+import { ReportsPage } from '@/pages/ReportsPage'
+import { ManagementPage } from '@/pages/ManagementPage'
 import { AppLayout } from '@/components/layout/AppLayout'
 const queryClient = new QueryClient();
 const router = createBrowserRouter([
@@ -36,6 +38,16 @@ const router = createBrowserRouter([
   {
     path: "/ai",
     element: <AppLayout container><AIAssistantPage /></AppLayout>,
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/reports",
+    element: <AppLayout container><ReportsPage /></AppLayout>,
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/management",
+    element: <AppLayout container><ManagementPage /></AppLayout>,
     errorElement: <RouteErrorBoundary />,
   },
 ]);

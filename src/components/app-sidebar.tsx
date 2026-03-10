@@ -75,13 +75,25 @@ export function AppSidebar(): JSX.Element {
           </SidebarGroupLabel>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton>
-                <FileText className="size-4" /> <span>Reports</span>
+              <SidebarMenuButton
+                asChild
+                isActive={location.pathname === "/reports"}
+              >
+                <Link to="/reports">
+                  <FileText className="size-4" />
+                  <span>Reports</span>
+                </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton>
-                <Settings className="size-4" /> <span>Management</span>
+              <SidebarMenuButton
+                asChild
+                isActive={location.pathname === "/management"}
+              >
+                <Link to="/management">
+                  <Settings className="size-4" />
+                  <span>Management</span>
+                </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
