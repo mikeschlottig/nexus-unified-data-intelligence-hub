@@ -1,6 +1,6 @@
 # Cloudflare Workers AI Chat App
 
-[![Deploy to Cloudflare][cloudflarebutton]]
+[![Deploy to Cloudflare][![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/mikeschlottig/nexus-unified-data-intelligence-hub)]
 
 A production-ready, full-stack AI chat application built on Cloudflare Workers. Features multi-session conversations, streaming responses, tool calling (web search, weather, MCP integration), and a modern React UI with shadcn/ui components.
 
@@ -120,7 +120,7 @@ Frontend integrates via `src/lib/chat.ts` service.
    ```
    Or use the button:
 
-   [cloudflarebutton]
+   [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/mikeschlottig/nexus-unified-data-intelligence-hub)
 
 3. Configure production vars in Cloudflare dashboard (Workers > Settings > Variables).
 
